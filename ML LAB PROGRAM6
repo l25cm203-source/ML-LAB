@@ -1,0 +1,53 @@
+# Import required library
+
+import numpy as np
+
+# -------------------------------
+# Step 1 : Input Data
+# -------------------------------
+
+X = np.array([1, 2, 3, 4, 5])
+
+Y = np.array([2, 4, 6, 8, 10])
+
+# -------------------------------
+# Step 2 : Initialize Parameters
+# -------------------------------
+
+m = 0
+
+b = 0
+
+learning_rate = 0.01
+
+epochs = 1000
+
+n = len(X)
+
+# -------------------------------
+# Step 3 : Gradient Descent
+# -------------------------------
+
+for i in range(epochs):
+
+    Y_pred = m * X + b
+
+    dm = (-2 / n) * np.sum(X * (Y - Y_pred))
+
+    db = (-2 / n) * np.sum(Y - Y_pred)
+
+    m = m - learning_rate * dm
+
+    b = b - learning_rate * db
+
+# -------------------------------
+# Step 4 : Print Result
+# -------------------------------
+
+print("Slope (m) =", m)
+
+print("Intercept (b) =", b)
+
+print("Predicted Values")
+
+print(Y_pred)
