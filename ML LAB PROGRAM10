@@ -1,0 +1,55 @@
+# Import required libraries
+
+import pandas as pd
+
+from sklearn.feature_extraction.text import CountVectorizer
+
+from sklearn.metrics.pairwise import cosine_similarity
+
+# -------------------------------
+# Step 1 : Load the Dataset
+# -------------------------------
+
+data = pd.read_csv("movies.csv")
+
+print("Dataset")
+
+print(data)
+
+# -------------------------------
+# Step 2 : Convert Genres into Numbers
+# -------------------------------
+
+cv = CountVectorizer()
+
+features = cv.fit_transform(data["Genre"])
+
+# -------------------------------
+# Step 3 : Calculate Similarity
+# -------------------------------
+
+similarity = cosine_similarity(features)
+
+# -------------------------------
+# Step 4 : Select a Movie
+# -------------------------------
+
+movie_name = "Avatar"
+
+movie_index = data[data["Movie"] == movie_name].index[0]
+
+# -------------------------------
+# Step 5 : Get Similar Movies
+# -------------------------------
+
+scores = list(enumerate(similarity[movie_index]))
+
+scores = sorted(scores, key=lambda x: x[1], reverse=True)
+
+print("\nRecommended Movies")
+
+for i in range(1, 4):
+
+    index = scores[i][0]
+
+    print(data.iloc[index]["Movie"])
