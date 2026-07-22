@@ -1,0 +1,82 @@
+# Import required libraries
+
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+
+from sklearn.linear_model import LinearRegression
+
+# -------------------------------
+# Step 1 : Load the Dataset
+# -------------------------------
+
+data = pd.read_csv("student.csv")
+
+print("Dataset")
+print(data)
+
+# -------------------------------
+# Step 2 : Select Input and Output
+# -------------------------------
+
+X = data[["Hours", "Attendance", "Assignments"]]
+
+Y = data["Marks"]
+
+# -------------------------------
+# Step 3 : Split the Dataset
+# -------------------------------
+
+X_train, X_test, Y_train, Y_test = train_test_split(
+    X,
+    Y,
+    test_size=0.2,
+    random_state=0
+)
+
+# -------------------------------
+# Step 4 : Create the Model
+# -------------------------------
+
+model = LinearRegression()
+
+# -------------------------------
+# Step 5 : Train the Model
+# -------------------------------
+
+model.fit(X_train, Y_train)
+
+# -------------------------------
+# Step 6 : Predict Values
+# -------------------------------
+
+predicted_marks = model.predict(X_test)
+
+# -------------------------------
+# Step 7 : Print Results
+# -------------------------------
+
+print("\nActual Marks")
+print(Y_test)
+
+print("\nPredicted Marks")
+print(predicted_marks)
+
+# -------------------------------
+# Step 8 : Print Intercept
+# -------------------------------
+
+print("\nIntercept")
+print(model.intercept_)
+
+# -------------------------------
+# Step 9 : Print Coefficients
+# -------------------------------
+
+print("\nCoefficients")
+
+print("Hours =", model.coef_[0])
+
+print("Attendance =", model.coef_[1])
+
+print("Assignments =", model.coef_[2])
