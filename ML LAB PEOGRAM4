@@ -1,0 +1,78 @@
+# Import required libraries
+
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+
+from sklearn.linear_model import LogisticRegression
+
+from sklearn.metrics import accuracy_score
+
+# -------------------------------
+# Step 1 : Load the Dataset
+# -------------------------------
+
+data = pd.read_csv("student.csv")
+
+print("Dataset")
+print(data)
+
+# -------------------------------
+# Step 2 : Select Input and Output
+# -------------------------------
+
+X = data[["Hours"]]
+
+Y = data["Pass"]
+
+# -------------------------------
+# Step 3 : Split the Dataset
+# -------------------------------
+
+X_train, X_test, Y_train, Y_test = train_test_split(
+    X,
+    Y,
+    test_size=0.2,
+    random_state=0
+)
+
+# -------------------------------
+# Step 4 : Create the Model
+# -------------------------------
+
+model = LogisticRegression()
+
+# -------------------------------
+# Step 5 : Train the Model
+# -------------------------------
+
+model.fit(X_train, Y_train)
+
+# -------------------------------
+# Step 6 : Predict the Result
+# -------------------------------
+
+Y_pred = model.predict(X_test)
+
+# -------------------------------
+# Step 7 : Print Actual Values
+# -------------------------------
+
+print("\nActual Values")
+print(Y_test)
+
+# -------------------------------
+# Step 8 : Print Predicted Values
+# -------------------------------
+
+print("\nPredicted Values")
+print(Y_pred)
+
+# -------------------------------
+# Step 9 : Calculate Accuracy
+# -------------------------------
+
+accuracy = accuracy_score(Y_test, Y_pred)
+
+print("\nAccuracy")
+print(accuracy)
