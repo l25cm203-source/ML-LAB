@@ -1,0 +1,85 @@
+# Import required libraries
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+# -------------------------------
+# Step 1: Load the Dataset
+# -------------------------------
+
+data = pd.read_csv("salary.csv")
+
+print("Dataset")
+print(data)
+
+# -------------------------------
+# Step 2: Select Input and Output
+# -------------------------------
+
+X = data[["YearsExperience"]]
+
+Y = data["Salary"]
+
+# -------------------------------
+# Step 3: Split the Dataset
+# -------------------------------
+
+X_train, X_test, Y_train, Y_test = train_test_split(
+    X,
+    Y,
+    test_size=0.2,
+    random_state=0
+)
+
+# -------------------------------
+# Step 4: Create the Model
+# -------------------------------
+
+model = LinearRegression()
+
+# -------------------------------
+# Step 5: Train the Model
+# -------------------------------
+
+model.fit(X_train, Y_train)
+
+# -------------------------------
+# Step 6: Predict Salary
+# -------------------------------
+
+predicted_salary = model.predict(X_test)
+
+print("\nActual Salary")
+print(Y_test)
+
+print("\nPredicted Salary")
+print(predicted_salary)
+
+# -------------------------------
+# Step 7: Display Equation
+# -------------------------------
+
+print("\nIntercept")
+print(model.intercept_)
+
+print("\nSlope")
+print(model.coef_)
+
+# -------------------------------
+# Step 8: Visualization
+# -------------------------------
+
+plt.scatter(X_train, Y_train)
+
+plt.plot(X_train, model.predict(X_train))
+
+plt.title("Simple Linear Regression")
+
+plt.xlabel("Years of Experience")
+
+plt.ylabel("Salary")
+
+plt.show()
