@@ -1,0 +1,70 @@
+# Import required libraries
+
+import pandas as pd
+
+import matplotlib.pyplot as plt
+
+from sklearn.cluster import KMeans
+
+# -------------------------------
+# Step 1 : Load the Dataset
+# -------------------------------
+
+data = pd.read_csv("student.csv")
+
+print("Dataset")
+print(data)
+
+# -------------------------------
+# Step 2 : Select Features
+# -------------------------------
+
+X = data[["Marks", "Attendance"]]
+
+# -------------------------------
+# Step 3 : Create K-Means Model
+# -------------------------------
+
+model = KMeans(n_clusters=2, random_state=0)
+
+# -------------------------------
+# Step 4 : Train the Model
+# -------------------------------
+
+model.fit(X)
+
+# -------------------------------
+# Step 5 : Get Cluster Labels
+# -------------------------------
+
+clusters = model.labels_
+
+print("\nCluster Labels")
+print(clusters)
+
+# -------------------------------
+# Step 6 : Add Cluster Column
+# -------------------------------
+
+data["Cluster"] = clusters
+
+print("\nDataset with Clusters")
+print(data)
+
+# -------------------------------
+# Step 7 : Plot the Clusters
+# -------------------------------
+
+plt.scatter(
+    data["Marks"],
+    data["Attendance"],
+    c=clusters
+)
+
+plt.xlabel("Marks")
+
+plt.ylabel("Attendance")
+
+plt.title("K-Means Clustering")
+
+plt.show()
