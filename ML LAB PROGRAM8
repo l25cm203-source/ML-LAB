@@ -1,0 +1,62 @@
+# Import required libraries
+
+import pandas as pd
+
+import matplotlib.pyplot as plt
+
+from scipy.cluster.hierarchy import dendrogram
+from scipy.cluster.hierarchy import linkage
+from scipy.cluster.hierarchy import fcluster
+
+# -------------------------------
+# Step 1 : Load the Dataset
+# -------------------------------
+
+data = pd.read_csv("student.csv")
+
+print("Dataset")
+print(data)
+
+# -------------------------------
+# Step 2 : Select Features
+# -------------------------------
+
+X = data[["Marks", "Attendance"]]
+
+# -------------------------------
+# Step 3 : Perform Hierarchical Clustering
+# -------------------------------
+
+Z = linkage(X, method="ward")
+
+# -------------------------------
+# Step 4 : Draw Dendrogram
+# -------------------------------
+
+plt.figure(figsize=(8,5))
+
+dendrogram(Z)
+
+plt.title("Hierarchical Clustering")
+
+plt.xlabel("Data Points")
+
+plt.ylabel("Distance")
+
+plt.show()
+
+# -------------------------------
+# Step 5 : Form Clusters
+# -------------------------------
+
+clusters = fcluster(Z, 2, criterion="maxclust")
+
+# -------------------------------
+# Step 6 : Add Cluster Column
+# -------------------------------
+
+data["Cluster"] = clusters
+
+print("\nDataset with Clusters")
+
+print(data)
